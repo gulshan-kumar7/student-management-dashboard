@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./src/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        #courses {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+    </style>
+
+</head>
+
+<body class="">
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="h-[72px] w-full flex justify-between mb-8 shadow">
+        <aside class="w-[20%] h-full text-[40px] flex justify-start items-center p-4 text-[#380361] font-medium">
+            MANTRIX
+        </aside>
+
+        <nav class="w-[50%] h-full">
+            <ul class="flex justify-evenly items-center h-full w-full text-[#380361] text-[20px]">
+                <li class="group relative active">
+                    <a href="index.html" class="font-bold">HOME</a>
+                    <div
+                        class="group-[.active]:scale-x-100 h-0.5 w-full bg-[#380361] scale-x-0 group-hover:scale-x-100 group-hover:h-0.5 transition-transform duration-500 origin-center">
+                    </div>
+                </li>
+                <li class="group relative">
+                    <a href="./src/contactus.html">CONTACT US</a>
+                    <div
+                        class="group-[.active]:scale-x-100 h-0.5 w-full bg-[#380361] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center">
+                    </div>
+                </li>
+
+                <!-- BEFORE LOGIN -->
+                <li id="authButtons" class="flex gap-4">
+                    <a href="./src/auth/login.html" class="border px-6 py-2 rounded-full bg-[#380361] text-white">LOG
+                        IN</a>
+                    <a href="./src/auth/register.html"
+                        class="border px-6 py-2 rounded-full bg-[#380361] text-white">REGISTER</a>
+                </li>
+
+                <!-- AFTER LOGIN -->
+                <li id="userSection" class="hidden flex items-center gap-4">
+                    <a href="./src/info.html" class="flex items-center gap-3 hover:opacity-80">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png"
+                            class="w-10 h-10 rounded-full" />
+                        <span id="usernameText" class="text-[#380361] font-medium"></span>
+                    </a>
+                    <button id="logoutBtn" class="px-6 py-2 rounded-full bg-[#380361] text-white">LOG OUT</button>
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ✅ SHOW THIS BEFORE LOGIN -->
+    <h1 id="loginMessage" class="hidden text-center text-4xl font-bold text-[#380361] mt-20">
+        Please Login First To Continue
+    </h1>
+
+    <!-- ✅ SHOW THIS AFTER LOGIN -->
+    <section id="searchSection" class="hidden flex w-full justify-evenly items-center mb-20">
+        <input type="text" placeholder="🔎︎ Search By Name and Id" id="searchByName"
+            class="placeholder:text-[#380361] focus:border-[#380361] focus:outline-none text-[#380361] w-[20%] border py-1.5 px-4 rounded-full border-[#380361]">
+
+        <select name="courses" id="courses"
+            class="border px-4 py-1 rounded-full bg-[#380361] text-white text-lg text-center">
+            <option value="" selected disabled>Filter By Course</option>
+            <option value="Python Full Stack">Python Full Stack</option>
+            <option value="Java Full Stack">Java Full Stack</option>
+            <option value="React Developer">React Developer</option>
+            <option value="Data Science">Data Science</option>
+        </select>
+
+        <div class="border flex items-center px-4 py-2 rounded-full bg-[#380361] text-white">
+            <a href="./src/add.html" class="flex items-center gap-2">
+                Add Students
+                <span
+                    class="flex justify-center items-center h-6 w-6 rounded-full bg-[#380361] text-white border border-white">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                </span>
+            </a>
+        </div>
+    </section>
+    <main id="studentList" class="hidden text-[#380361]">
+
+        <div class="text-center mt-10 mb-6 flex flex-col w-[15%] m-auto">
+            <h1 class="text-3xl font-bold text-[#380361] uppercase tracking-wide">Student List</h1>
+            <div class="h-0.5 w-full bg-[#380361] mx-auto mt-1 rounded"></div>
+        </div>
+
+        <div class="w-full overflow-x-auto px-15 py-3 border m-auto">
+            <section id="studentGrid"
+                class="grid grid-cols-[0.4fr_0.6fr_1fr_1fr_1.2fr_1fr_1fr] justify-self-center self-center gap-6 text-[#380361] items-center  pb-4 text-[20px] font-medium">
+
+                <!-- <div class="font-extrabold">ID</div>
+                <div class="font-extrabold">Profile</div>
+                <div class="font-extrabold">Name</div>
+                <div class="font-extrabold">Phone No.</div>
+                <div class="font-extrabold">Email</div>
+                <div class="font-extrabold">Course</div>
+                <div class="font-extrabold">Actions</div> -->
+
+                <!-- <div>101</div>
+                <div><img src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png"
+                        class="w-10 h-10 rounded-full" /></div>
+                <div>Dhrumil Patel</div>
+                <div>+91 9876543210</div>
+                <div>dhrumilpatel@gmail.com</div>
+                <div>Python Full Stack</div>
+
+                <div class="flex justify-start items-center gap-2">
+                    <button  class="h-10 w-10 rounded-full bg-[#380361] flex justify-center items-center text-white">
+                        <a href="./src/profile.html"><i class="fa-solid fa-eye"></i></a>
+                    </button>
+                    <button  class="h-10 w-10 rounded-full bg-[#380361] flex justify-center items-center text-white">
+                        <a href="./src/update.html"><i class="fa-solid fa-pen-to-square"></i></a>
+                    </button>
+                    <button class="h-10 w-10 rounded-full bg-[#380361] flex justify-center items-center text-white">
+                        <i class="fa-solid fa-trash"></i>
+                    </button> -->
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+
+
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="p-10 w-full flex flex-col gap-4 bg-[#380361] text-white  ">
+        <div class="bg-[#380361] text-white flex w-full justify-between items-center mb-20">
+            <!-- Newsletter -->
+            <div class="flex flex-col gap-5 w-[30%] ml-10">
+                <h1 class="text-[40px] flex justify-start items-center text-white font-medium">MANTRIX</h1>
+                <p class="text-[20px]">Stay in the loop and signup for the Wardiere newsletter</p>
+                <form class="py-2 px-4 border rounded-full bg-white flex justify-between">
+                    <input type="text" placeholder="Enter your email"
+                        class="placeholder:text-[#ADACB8] placeholder:text-lg text-[#ADACB8] text-lg focus:outline-none w-[80%]">
+                    <span class="text-white h-10 w-10 rounded-full flex justify-center items-center bg-[#380361]">
+                        <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                    </span>
+                </form>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="flex justify-evenly w-[50%]">
+                <div class="flex flex-col gap-4">
+                    <h1 class="font-medium">Company</h1>
+                    <ul class="flex flex-col gap-2">
+                        <li><a href="">Home</a></li>
+                        <li><a href="">About</a></li>
+                        <li><a href="">Solutions</a></li>
+                        <li><a href="">Pricing</a></li>
+                        <li><a href="">Team</a></li>
+                        <li><a href="">Career</a></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h1 class="font-medium">Documentation</h1>
+                    <ul class="flex flex-col gap-2">
+                        <li><a href="">Help Centre</a></li>
+                        <li><a href="">Contact</a></li>
+                        <li><a href="">FAQ</a></li>
+                        <li><a href="">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h1 class="font-medium">Social</h1>
+                    <ul class="flex flex-col gap-2">
+                        <li><a href="">Facebook</a></li>
+                        <li><a href="">Instagram</a></li>
+                        <li><a href="">Youtube</a></li>
+                        <li><a href="">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="border border-[#ADACB8] mx-8"></div>
+        </div>
+
+        <div class="px-[28px] flex w-full justify-between">
+            <p>&copy; MANTRIX All Rights Reserved 2025</p>
+            <p>Terms & Condition</p>
+            <aside class="flex gap-3">
+                <div
+                    class="w-7 h-7 rounded-full bg-white text-[#380361] flex justify-center items-center hover:text-[#1877F2]">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+                <div
+                    class="w-7 h-7 rounded-full bg-white text-[#380361] flex justify-center items-center hover:text-[#d62976]">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div
+                    class="w-7 h-7 rounded-full bg-white text-[#380361] flex justify-center items-center hover:text-[#FF0000]">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <div
+                    class="w-7 h-7 rounded-full bg-white text-[#380361] flex justify-center items-center hover:text-[#1DA1F2]">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </div>
+            </aside>
+        </div>
+    </footer>
+
+    <!-- ✅ SCRIPT LOCATIONS -->
+    <script src="./src/auth/login.js"></script>
+    <script src="./index.js"></script>
+
+</body>
+
+</html>
